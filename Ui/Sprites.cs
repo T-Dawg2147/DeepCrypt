@@ -8,9 +8,9 @@ public static class Sprites
 {
     public const int Size = 10;
 
-    private static readonly FrozenDictionary<string, BitmapSource> All = Load();
+    public static readonly FrozenDictionary<string, BitmapSource> All = Load();
 
-    private static BitmapSource? Get(string name) => All.TryGetValue(name, out var bmp) ? bmp : null;
+    public static BitmapSource? Get(string name) => All.TryGetValue(name, out var bmp) ? bmp : null;
 
     private static FrozenDictionary<string, BitmapSource> Load()
     {
