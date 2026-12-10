@@ -10,7 +10,10 @@ public static class Sprites
 
     public static readonly FrozenDictionary<string, BitmapSource> All = Load();
 
-    public static BitmapSource? Get(string name) => All.TryGetValue(name, out var bmp) ? bmp : null;
+    public static BitmapSource? Get(string name, int frame = 0) =>
+        frame == 1 && All.TryGetValue(name + ".2", out var second) ? second
+        : All.TryGetValue(name, out var bmp) ? bmp
+        : null;
 
     private static FrozenDictionary<string, BitmapSource> Load()
     {

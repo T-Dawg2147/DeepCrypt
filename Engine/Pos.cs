@@ -5,6 +5,8 @@ public readonly record struct Pos(int X, int Y)
     public static Pos operator +(Pos a, Pos b) => new(a.X + b.X, a.Y + b.Y);
     public static Pos operator -(Pos a, Pos b) => new(a.X - b.X, a.Y - b.Y);
 
+    public int DistanceTo(Pos o) => Math.Max(Math.Abs(X - o.X), Math.Abs(Y - o.Y));
+    
     public override string ToString() => $"({X},{Y})";
 }
 

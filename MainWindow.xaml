@@ -7,6 +7,8 @@
         Background="#0E0E12" Foreground="#E8E8EE" FontFamily="Consolas" FontSize="14">
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        
         <!-- Buttons never take keyboard focus, so the arrow keys always reach the game. -->
         <Style TargetType="Button">
             <Setter Property="Focusable" Value="False"/>
@@ -48,8 +50,49 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
+            
+            <Border Visibility="{Binding ShowVault, Converter={StaticResource BoolToVis}}"
+                    Background="#F014141C" BorderBrush="MediumPurple" BorderThickness="2" Padding="24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="THE VAULT" FontSize="26" FontWeight="Bold" Foreground="MediumPurple" />
+                    <TextBlock Text="{Binding VaultText}" Margin="0,8,0,8" FontSize="15" />
+                    <TextBlock Text="Press 1-9 to buy, any other key to close" Foreground="Gray" />
+                </StackPanel>
+            </Border>
+            
+            <Border Visibility="{Binding ShowStats, Converter={StaticResource BoolToVis}}"
+                    Background="#F014141C" BorderBrush="SteelBlue" BorderThickness="2" Padding="24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="STATS" FontSize="26" FontWeight="Bold" Foreground="LightSkyBlue" />
+                    <TextBlock Text="{Binding StatsText}" Margin="0,8,0,8" FontSize="15" />
+                    <TextBlock Text="Press any key to close" Foreground="Gray" />
+                </StackPanel>
+            </Border>
         </Grid>
 
+        <Border Visibility="{Binding InShop, Converter={StaticResource BoolToVis}}"
+                Background="#EE14141C" BorderBrush="Gold" BorderThickness="2" Padding="24"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel MinWidth="420">
+                <TextBlock Text="THE MERCHANT" FontSize="26" FontWeight="Bold" Foreground="Gold" />
+                <TextBlock Text="{Binding ShopHeader}" Margin="0,4,0,12" Foreground="Khaki" />
+                <ItemsControl ItemsSource="{Binding ShopSlots}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Label}" HorizontalContentAlignment="Left" Padding="10,6"
+                                    IsEnabled="{Binding CanAfford}"
+                                    Command="{Binding  DataContext.BuyCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding Index}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Leave the shop and descend (Enter)" Command="{Binding LeaveShopCommand}"
+                        Margin="0,10,0,0" Padding="10,6" Foreground="LightGreen" />
+            </StackPanel>
+        </Border>
+        
         <!-- The HUD. -->
         <Grid Grid.Row="1" Margin="0,10,0,0">
             <Grid.ColumnDefinitions>
@@ -97,7 +140,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock Foreground="Gray" Margin="0,10,0,0" TextWrapping="Wrap"
-                           Text="Click: walk   Arrows/WASD/hjkl: move   1-9: use   Enter: descend   Space: wait   F5: save   F9: load   N: new   Esc: quit"/>
+                           Text="Click: walk   Right-click or F: shoot   Arrows/WASD/hjkl: move   1-9: use   Enter: descend   Space: wait   F5: save   F9: load   N: new   Esc: quit"/>
             </StackPanel>
 
             <ui:MiniMap x:Name="Mini" Grid.Column="2" VerticalAlignment="Top"/>

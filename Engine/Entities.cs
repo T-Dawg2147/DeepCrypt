@@ -22,7 +22,7 @@ public sealed class Monster(MonsterKind kind, Pos pos)
 {
     public MonsterKind Kind { get; } = kind;
     public int XpValue => Kind.Def.Xp;
-
+    public int Range => Kind.Def.Range;
     public bool Alerted { get; set; }
 }
 
@@ -35,6 +35,7 @@ public sealed class Player() : Entity("you", '@', default, 30, 4, 1)
     public int Level { get; private set; } = 1;
     public int Xp { get; private set; }
     public int Gold { get; private set; }
+    public int Arrows { get; private set; } = 5;
     public List<ItemKind> Inventory { get; } = [];
 
     public int XpNeeded => Level * 20;
@@ -42,6 +43,22 @@ public sealed class Player() : Entity("you", '@', default, 30, 4, 1)
     public event Action<int>? LeveledUp;
 
     public void AddGold(int amount) => Gold = checked(Gold + amount);
+
+    public bool SpendGold(int amount)
+    {
+        if (Gold < amount) return false;
+        Gold -= amount;
+        return true;
+    }
+
+    public void AddArrows(int amount) => Arrows += amount;
+
+    public bool SpendArrow()
+    {
+        if (Arrows == 0) return false;
+        Arrows--;
+        return true;
+    }
 
     public void GainXp(int amount)
     {

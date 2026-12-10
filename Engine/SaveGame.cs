@@ -13,13 +13,18 @@ public sealed record SaveData(
     int Defense,
     int Level,
     int Xp,
-    int Gold,
-    ItemKind[] Inventory);
+    int Gold, 
+    int Arrows,
+    ItemKind[] Inventory,
+    RunStats? Stats = null);
 
 // SOURCE-GENERATED JSON. The compiler writes the serialisation code for SaveData at
 // build time, so there is no runtime reflection (faster, and trimming/AOT friendly).
 [JsonSourceGenerationOptions(WriteIndented = true, UseStringEnumConverter = true)]
 [JsonSerializable(typeof(SaveData))]
+[JsonSerializable(typeof(List<HighScoreEntry>))]
+[JsonSerializable(typeof(Settings))]
+[JsonSerializable(typeof(ProfileData))]
 internal sealed partial class SaveJsonContext : JsonSerializerContext;
 
 public static class SaveGame

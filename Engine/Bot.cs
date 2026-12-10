@@ -1,10 +1,21 @@
 ﻿namespace DeepCrypt.Engine;
 
+// A bot that plays the game. It powers the --selftest mode and the unit tests, so the
+// whole engine can be verified without a keyboard or a window.
 public static class Bot
 {
     public static void Step(Game g)
     {
         var p = g.Player;
+
+        if (g.ShopOpen)
+        {
+            // Potions first, then arrows; Buy() simply fails once the gold runs out.
+            foreach (var offer in new[] { 0, 4 })
+                while (g.Buy(offer)) { }
+            g.LeaveShop();
+            return;
+        }
 
         if (p.Hp * 3 < p.MaxHp && TryUse(g, ItemKind.HealingPotion)) return;
         if (TryUse(g, ItemKind.Sword) || TryUse(g, ItemKind.Shield)) return;
@@ -17,6 +28,8 @@ public static class Bot
                 return;
             }
         }
+
+        if (p.Arrows > 0 && g.FireAtNearest()) return;
 
         if (g.Map[p.Pos] == Tile.Stairs)
         {
@@ -33,14 +46,14 @@ public static class Bot
             bestDist = toStairs[n];
             best = n - p.Pos;
         }
-        
+
         if (best is { } step) g.MovePlayer(step.X, step.Y);
         else g.Wait();
     }
 
     private static bool TryUse(Game g, ItemKind kind)
     {
-        var idx = g.Player.Inventory.IndexOf(kind);
-        return idx >= 0 && g.UseItem(idx);
+        var index = g.Player.Inventory.IndexOf(kind);
+        return index >= 0 && g.UseItem(index);
     }
 }

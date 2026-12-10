@@ -2,7 +2,7 @@
 
 namespace DeepCrypt.Engine;
 
-public enum Tile : byte { Wall, Floor, Stairs, Trap, TrapRevealed }
+public enum Tile : byte { Wall, Floor, Stairs, Trap, TrapRevealed, Shop, Board, Vault }
 
 [Flags]
 public enum CellFlags : byte { None = 0, Visible = 1, Seen = 2 }
@@ -39,6 +39,29 @@ public sealed class Dungeon
             var n = p + d;
             if (IsWalkable(n)) yield return n;
         }
+    }
+
+    public static readonly Pos TownStart = new(15, 11);
+    public static readonly Pos TownShop = new(22, 7);
+    public static readonly Pos TownBoard = new(32, 7);
+    public static readonly Pos TownVault = new(27, 14);
+    public static readonly Pos TownStairs = new(46, 11);
+
+    public void GenerateTown()
+    {
+        Array.Clear(_tiles);
+        Array.Clear(_flags);
+        Rooms.Clear();
+
+        var plaza = new Room(10, 4, 40, 14);
+        Rooms.Add(plaza);
+        Carve(plaza);
+
+        this[TownShop] = Tile.Shop;
+        this[TownBoard] = Tile.Board;
+        this[TownVault] = Tile.Vault;
+        this[TownStairs] = Tile.Stairs;
+        Stairs = TownStairs;
     }
 
     public void Generate(Rng rng)
